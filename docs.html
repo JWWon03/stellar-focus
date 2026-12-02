@@ -278,7 +278,7 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--txt3);font-
 <!-- ===================== 3 ===================== -->
 <section id="screen">
   <h2><span class="num">03</span> 화면 구성</h2>
-  <p class="lede">가운데는 항성계, 네 모서리는 조작부입니다.</p>
+  <p class="lede">가운데는 항성계, 네 모서리는 조작부입니다. 우상단의 알림과 펼친 메뉴 아이콘은 같은 40×40px 크기입니다.</p>
 
   <figure>
     <svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" role="img"
@@ -309,11 +309,17 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--txt3);font-
         <rect x="34" y="114" width="86" height="27" rx="9" fill="rgba(16,21,38,.94)" stroke="rgba(140,175,255,.3)"/>
         <text x="77" y="132" fill="#9aa8ca" font-size="10.5" text-anchor="middle">● 계정</text>
 
-        <!-- 우상단 -->
-        <rect x="640" y="34" width="186" height="30" rx="10" fill="rgba(16,21,38,.94)" stroke="rgba(255,198,92,.34)"/>
-        <text x="733" y="54" fill="#ffc65c" font-size="12" font-weight="700" text-anchor="middle">🔔  알림</text>
-        <rect x="686" y="72" width="140" height="30" rx="10" fill="rgba(16,21,38,.94)" stroke="rgba(140,175,255,.3)"/>
-        <text x="756" y="92" fill="#e8eefc" font-size="12" font-weight="700" text-anchor="middle">항성계 · 도감 · 촬영 · 설정</text>
+        <!-- 우상단: 알림과 메뉴 버튼 -->
+        <rect x="786" y="34" width="40" height="40" rx="13" fill="rgba(16,21,38,.94)" stroke="rgba(140,175,255,.3)"/>
+        <g transform="translate(795 43)" fill="none" stroke="#9aa8ca" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18.4 15.6c0-.9-.7-1.6-.9-3.6-.2-1.7 0-2.6-.4-3.9C16.5 6 14.4 4.6 12 4.6S7.5 6 6.9 8.1c-.4 1.3-.2 2.2-.4 3.9-.2 2-.9 2.7-.9 3.6h12.8z"/>
+          <path d="M12 2.6v2M10.2 18.2a1.9 1.9 0 0 0 3.6 0"/>
+        </g>
+        <circle cx="818" cy="41" r="3.5" fill="#ffc65c"/>
+        <rect x="786" y="82" width="40" height="22" rx="11" fill="rgba(16,21,38,.94)" stroke="rgba(140,175,255,.3)"/>
+        <text x="806" y="97" fill="#9aa8ca" font-size="13" text-anchor="middle">⌃</text>
+        <text x="770" y="59" fill="#9aa8ca" font-size="10" text-anchor="end">알림 · 40×40</text>
+        <text x="770" y="97" fill="#9aa8ca" font-size="10" text-anchor="end">메뉴 열기</text>
 
         <!-- 좌하단 -->
         <rect x="34" y="216" width="176" height="170" rx="13" fill="rgba(16,21,38,.94)" stroke="rgba(140,175,255,.3)"/>
@@ -576,13 +582,13 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--txt3);font-
     <tr><td>입력 형식</td><td>자연수만. 소수점·문자는 경고 후 되돌림</td></tr>
     <tr><td>완료 보상</td><td>천체 1종. 포모도로 <em>N</em>회차마다 보너스로 2종</td></tr>
     <tr><td>중도 종료</td><td>보상 없음</td></tr>
-    <tr><td>집중 중 잠금</td><td>항성계 설정·도감·기록·시간 변경 불가. 타이머는 일시정지·종료 가능</td></tr>
+    <tr><td>집중 중 잠금</td><td>설정·도감·기록·시간 변경과 시점 회전·추적 불가. 확대·축소와 타이머 일시정지·종료 가능</td></tr>
   </table></div>
 
   <div class="card">
-    <div class="t">집중 중에도 화면은 볼 수 있습니다</div>
-    <p>메뉴는 잠기지만 확대·회전·천체 추적은 그대로 됩니다. 항성계를 들여다보는 것 자체가
-       이 앱의 재미이고, 설정을 바꾸는 행위와는 다르다고 보았기 때문입니다.</p>
+    <div class="t">집중 중에는 관측 시점을 고정합니다</div>
+    <p>집중 세션이 시작되면 Face-on 또는 연출에 필요한 Edge-on 시점으로 맞춘 뒤 회전과 천체 추적을 잠급니다.
+       확대·축소는 계속 사용할 수 있습니다. 관측 연출이 의도한 구도를 유지하기 위해서입니다.</p>
   </div>
   <div class="card">
     <div class="t">일시정지하면 항성계도 잠시 멈춥니다</div>
