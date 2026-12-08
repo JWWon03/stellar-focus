@@ -2252,7 +2252,7 @@ const isAdmin=()=>!!(AUTH&&ADMIN_IDS.includes(AUTH.id));
 const LS_BASE='stellarFocus.v1';
 const LS_AUTH='stellarFocus.auth';
 const LS_ENTRY='stellarFocus.entryChoice';
-const APP_VER='2026.12.02-r35';                    // 설정 화면에 표시 — 배포 반영 확인용
+const APP_VER='2026.12.08-r36';                    // 설정 화면에 표시 — 배포 반영 확인용
 let AUTH=null;                                   // {id, token} | null
 let _entryGate=false;
 const lsKey=()=>AUTH?`${LS_BASE}.${AUTH.id}`:LS_BASE;
@@ -8384,7 +8384,7 @@ function tickClock(){
   $('#timeTxt').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   const dk=dayKey(d);
   if(S.stats.day!==dk){S.stats.day=dk;S.stats.dayMs=0;save();}
-  $('#clockSub').textContent=S.stats.dayMs>0?`오늘 집중 ${fmtH(S.stats.dayMs)}`:'오늘 아직 집중 기록 없음';
+  $('#clockSub').textContent=S.stats.dayMs>0?`오늘 집중 ${fmtH(S.stats.dayMs)}`:'';
 }
 setInterval(tickClock,1000);
 
