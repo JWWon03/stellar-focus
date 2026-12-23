@@ -372,20 +372,20 @@ body.capture #hint{display:none}
   -webkit-appearance:none;margin:0}
 .bigIn{-moz-appearance:textfield}
 
-/* 프리셋 — 시작하면 접힌다.
-   max-height 로 접어야 transition 이 걸린다. display:none 은 애니메이션이 안 된다. */
-/* 폭을 채우지 않고 가운데로 모은다 — 작은 알약 셋이 넉넉히 떨어져 있는 모양 */
+/* 카운트다운 시간과 세로 프리셋을 한 줄로 둔다 */
+.countLine{display:flex;align-items:center;justify-content:center;gap:12px}
+/* 프리셋 — 시작하면 접힌다. max-height 로 접어야 transition 이 걸린다. */
 .setGrid{
-  display:flex;justify-content:center;gap:18px;
-  max-height:20px;opacity:1;margin-top:15px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  max-height:114px;opacity:1;margin-top:0;overflow:hidden;
   transition:max-height .42s cubic-bezier(.4,0,.2,1),
              opacity .22s ease,
              margin-top .42s cubic-bezier(.4,0,.2,1)
 }
 #timerPanel.run .setGrid{max-height:0;opacity:0;margin-top:0}
 .pre{
-  padding:1px 11px;text-align:center;line-height:1.3;
-  border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.02);
+  box-sizing:border-box;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;line-height:1.3;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.02);
   font-size:10px;cursor:pointer;color:var(--txt-2);transition:.15s;
   font-variant-numeric:tabular-nums;white-space:nowrap
 }
@@ -984,8 +984,9 @@ body.locked #timerPanel input{cursor:not-allowed}
   .tFoot{padding:9px 11px;gap:6px}
   .tFoot .tIco{width:30px;height:30px}
   #btnReset.gone{margin-left:-6px}
-  .setGrid{gap:14px;max-height:19px;margin-top:12px}
-  .pre{padding:1px 9px;font-size:9.5px;border-radius:6px}
+  .countLine{gap:10px}
+  .setGrid{gap:5px;max-height:100px}
+  .pre{width:30px;height:30px;font-size:9.5px}
   .chk{padding:7px 8px;font-size:11px;border-radius:9px}
   .chk .box{width:13px;height:13px}
   .fieldRow{gap:6px;margin-bottom:9px}
@@ -1145,12 +1146,14 @@ body.locked #timerPanel input{cursor:not-allowed}
       <!-- 카운트다운 — 큰 숫자를 누르면 그 자리가 입력창이 된다.
            위에 따로 두면 같은 값이 두 번 보여 헷갈린다. -->
       <div id="cfgCount">
-        <div class="bigWrap">
-          <input type="number" id="inCount" class="bigIn" min="10" max="300" step="1"
-                 value="25" inputmode="numeric">
-          <span class="big" id="bigTime">25:00</span>
+        <div class="countLine">
+          <div class="bigWrap">
+            <input type="number" id="inCount" class="bigIn" min="10" max="300" step="1"
+                   value="25" inputmode="numeric">
+            <span class="big" id="bigTime">25:00</span>
+          </div>
+          <div class="setGrid" id="presets"></div>
         </div>
-        <div class="setGrid" id="presets"></div>
       </div>
 
       <!-- 포모도로 — 집중 / 휴식 두 칸. 각 숫자도 눌러서 고친다. -->
@@ -2252,7 +2255,7 @@ const isAdmin=()=>!!(AUTH&&ADMIN_IDS.includes(AUTH.id));
 const LS_BASE='stellarFocus.v1';
 const LS_AUTH='stellarFocus.auth';
 const LS_ENTRY='stellarFocus.entryChoice';
-const APP_VER='2026.12.08-r36';                    // 설정 화면에 표시 — 배포 반영 확인용
+const APP_VER='2026.12.08-r37';                    // 설정 화면에 표시 — 배포 반영 확인용
 let AUTH=null;                                   // {id, token} | null
 let _entryGate=false;
 const lsKey=()=>AUTH?`${LS_BASE}.${AUTH.id}`:LS_BASE;
